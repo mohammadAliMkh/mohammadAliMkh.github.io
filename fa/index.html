@@ -534,6 +534,11 @@ html[lang=fa] #work .wc-tech:not([dir=ltr]){font-family:inherit;font-size:13px}
  #work .wc-steps{grid-template-columns:1fr}
  #work .wc-chat{flex-direction:column!important}
 }
+#work .wc-prog{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#7C8597}
+#work .wc-prog .bar{flex:1;height:4px;border-radius:4px;background:#1C212B;overflow:hidden}
+#work .wc-prog .bar b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#5E78D8,#8AA4FF)}
+#work .wc-vis.has-prog .wc-steps{height:auto}
+html[lang=fa] #work .wc-prog{font-family:inherit;font-size:12px;letter-spacing:0}
 /* in-progress indicator */
 @keyframes wc-loop{from{--ma:-40deg}to{--ma:320deg}}
 #work .wc.live.meteor::after{opacity:1;animation:wc-loop 6s linear infinite!important}
@@ -689,7 +694,7 @@ html[lang=fa] #work .wc-tech:not([dir=ltr]){font-family:inherit;font-size:13px}
 <h2 class="w-h2" style="margin: 0; font-weight: 700">آنچه ساخته‌ام، و آنچه در حال ساختنش هستم</h2></div>
 <p style="margin: 0; max-width: 400px; color: #A3ABBA; font-size: 15px; line-height: 1.9">کارهایم در یکی از شرکت‌های زیرمجموعه‌ی بانک ملت، به‌همراه پروژه‌ای که الان در حال ساختش هستم.</p></div>
 <div class="wgrid">
-<article class="wc live"><div class="wc-top"><span class="wc-badge live"><i class="wc-dot"></i>در حال انجام</span><span class="wc-tech">Python · PostgreSQL</span></div><h3>دستیار هوش مصنوعی برای اپراتورهای مرکز تماس</h3><p>با استانداردهای یک محصول واقعی و روی داده‌ی مصنوعی ساخته می‌شود. هدف: وقتی مشتری هنوز پشت خط است، مکالمه به متن تبدیل شود، پایگاه دانش جستجو شود و پاسخی همراه با منبعش به اپراتور پیشنهاد شود. منبع نباشد، پاسخی هم نیست.</p><div class="wc-vis"><div class="wc-steps"><div class="col"><h4>انجام‌شده</h4><span class="wc-step ok"><i>✓</i>نیازسنجی</span><span class="wc-step ok"><i>✓</i>معماری</span><span class="wc-step ok"><i>✓</i>بارگذار پایگاه دانش · ۶۲ آزمون</span></div><div class="col"><h4>مرحله‌ی بعد</h4><span class="wc-step now"><i></i>گفتار به متن</span><span class="wc-step nx"><i></i>جستجوی ترکیبی</span><span class="wc-step nx"><i></i>پاسخ متکی به منبع</span></div></div></div><div class="wc-foot">داده‌ی مصنوعی · بدون داده‌ی واقعی مشتری</div></article>
+<article class="wc live"><div class="wc-top"><span class="wc-badge live"><i class="wc-dot"></i>در حال انجام</span><span class="wc-tech">Python · PostgreSQL</span></div><h3>دستیار هوش مصنوعی برای اپراتورهای مرکز تماس</h3><p>با استانداردهای یک محصول واقعی و روی داده‌ی مصنوعی ساخته می‌شود. هدف: وقتی مشتری هنوز پشت خط است، مکالمه به متن تبدیل شود، پایگاه دانش جستجو شود و پاسخی همراه با منبعش به اپراتور پیشنهاد شود. منبع نباشد، پاسخی هم نیست.</p><div class="wc-vis has-prog"><div class="wc-steps"><div class="col"><h4>انجام‌شده</h4><span class="wc-step ok"><i>✓</i>نیازسنجی و معماری</span><span class="wc-step ok"><i>✓</i>پایگاه دانش و ۲۰ سؤال آزمون</span><span class="wc-step ok"><i>✓</i>جست‌وجوی ترکیبی · ۳۲۰ آزمون</span></div><div class="col"><h4>اکنون · بعد</h4><span class="wc-step now"><i></i>پاسخ همراه با منبع</span><span class="wc-step nx"><i></i>ارزیابی با عدد</span><span class="wc-step nx"><i></i>گفتار به متن زنده</span></div></div><div class="wc-prog"><span>نقشه‌ی راه · ۶ از ۱۲ گام</span><span class="bar"><b style="width:50%"></b></span></div></div><div class="wc-foot">داده‌ی مصنوعی · بدون داده‌ی واقعی مشتری</div></article>
 <article class="wc live"><div class="wc-top"><span class="wc-badge live"><i class="wc-dot"></i>در حال انجام</span><span class="wc-tech">فرآیندکاوی</span></div><h3>فرآیندکاوی روی داده‌های تسهیلات</h3><p>کشف واریانت‌های فرآیند اعطا و ابطال تسهیلات از روی ۲۰ میلیون رکورد، و جاهایی که فرآیند کُند می‌شود. در حال انجام، به‌عنوان کارشناس فرآیندکاوی تیم.</p><div class="wc-vis"><div class="wc-stat"><b>۲۰ میلیون</b><span>رکورد تسهیلات</span></div><svg class="wc-flow" viewBox="0 0 400 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 <g fill="none" stroke-linecap="round">
 <path d="M14 55 C120 55 280 55 386 55" stroke="#8AA4FF" stroke-width="3" opacity=".9"/>

@@ -500,6 +500,11 @@ html[lang=fa] #work .wc-tech:not([dir=ltr]){font-family:inherit;font-size:13px}
  #work .wc-steps{grid-template-columns:1fr}
  #work .wc-chat{flex-direction:column!important}
 }
+#work .wc-prog{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#7C8597}
+#work .wc-prog .bar{flex:1;height:4px;border-radius:4px;background:#1C212B;overflow:hidden}
+#work .wc-prog .bar b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#5E78D8,#8AA4FF)}
+#work .wc-vis.has-prog .wc-steps{height:auto}
+html[lang=fa] #work .wc-prog{font-family:inherit;font-size:12px;letter-spacing:0}
 /* in-progress indicator */
 @keyframes wc-loop{from{--ma:-40deg}to{--ma:320deg}}
 #work .wc.live.meteor::after{opacity:1;animation:wc-loop 6s linear infinite!important}
@@ -667,7 +672,7 @@ html[lang=fa] #work .wc-tech:not([dir=ltr]){font-family:inherit;font-size:13px}
 <p style="margin: 0; max-width: 400px; color: #A3ABBA; font-size: 15px">Systems from my work at a Bank Mellat subsidiary, and one I'm building now.</p>
 </div>
 <div class="wgrid">
-<article class="wc live"><div class="wc-top"><span class="wc-badge live"><i class="wc-dot"></i>In progress</span><span class="wc-tech">Python · PostgreSQL</span></div><h3>AI assistant for call-center operators</h3><p>Being built to production standards, on synthetic data. The goal: while the customer is still on the line, transcribe the call, search the knowledge base and suggest an answer with its source. No source, no answer.</p><div class="wc-vis"><div class="wc-steps"><div class="col"><h4>DONE</h4><span class="wc-step ok"><i>✓</i>Requirements</span><span class="wc-step ok"><i>✓</i>Architecture</span><span class="wc-step ok"><i>✓</i>Knowledge-base loader · 62 tests</span></div><div class="col"><h4>NEXT</h4><span class="wc-step now"><i></i>Speech to text</span><span class="wc-step nx"><i></i>Hybrid search</span><span class="wc-step nx"><i></i>Grounded answers</span></div></div></div><div class="wc-foot">Synthetic data · no real customer data</div></article>
+<article class="wc live"><div class="wc-top"><span class="wc-badge live"><i class="wc-dot"></i>In progress</span><span class="wc-tech">Python · PostgreSQL</span></div><h3>AI assistant for call-center operators</h3><p>Being built to production standards, on synthetic data. The goal: while the customer is still on the line, transcribe the call, search the knowledge base and suggest an answer with its source. No source, no answer.</p><div class="wc-vis has-prog"><div class="wc-steps"><div class="col"><h4>DONE</h4><span class="wc-step ok"><i>✓</i>Requirements · architecture</span><span class="wc-step ok"><i>✓</i>Synthetic knowledge base</span><span class="wc-step ok"><i>✓</i>Hybrid search · 320+ tests</span></div><div class="col"><h4>NOW · NEXT</h4><span class="wc-step now"><i></i>Answers with their source</span><span class="wc-step nx"><i></i>Evaluation with numbers</span><span class="wc-step nx"><i></i>Live speech to text</span></div></div><div class="wc-prog"><span>ROADMAP · 6 OF 12 STEPS</span><span class="bar"><b style="width:50%"></b></span></div></div><div class="wc-foot">Synthetic data · no real customer data</div></article>
 <article class="wc live"><div class="wc-top"><span class="wc-badge live"><i class="wc-dot"></i>In progress</span><span class="wc-tech" dir="ltr">Process mining</span></div><h3>Process mining on loan data</h3><p>Discovering the variants of the loan granting and cancellation processes from 20 million records, and where they stall. Ongoing, as a process-mining specialist on the team.</p><div class="wc-vis"><div class="wc-stat"><b>20M</b><span>loan records</span></div><svg class="wc-flow" viewBox="0 0 400 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 <g fill="none" stroke-linecap="round">
 <path d="M14 55 C120 55 280 55 386 55" stroke="#8AA4FF" stroke-width="3" opacity=".9"/>
