@@ -1,0 +1,505 @@
+/* Shared styles for / and /fa/.
+   Edit here, not in the pages: both pages load this file. */
+
+/* ==== base: page, typography, header, hero ==== */
+body{margin:0;background:#0A0C10}
+a{color:#E9ECF2;text-decoration:none}a:hover{color:#8AA4FF}
+.bot{position:absolute;bottom:0;left:0;width:30px;height:36px;z-index:2;cursor:default}
+.bot-dir{width:30px;height:36px;transition:transform .25s;perspective:220px}
+.bot-act{width:30px;height:36px;transform-origin:50% 100%}
+.bot svg{overflow:visible;display:block}
+.bot-leg-a,.bot-leg-b,.bot-arm-r,.bot-arm-l,.bot-eye{transform-box:fill-box}
+.bot-leg-a,.bot-leg-b{transform-origin:50% 0}
+.bot-arm-r,.bot-arm-l{transform-origin:50% 0;transition:transform .35s ease}
+.bot-arm-r{transform:rotate(14deg)}
+.bot-arm-l{transform:rotate(-14deg)}
+.bot-eye{transform-origin:50% 50%;animation:bot-blink 4s ease-in-out infinite}
+.bot-ant{animation:bot-glow 2s ease-in-out infinite}
+.bot-hi{position:absolute;bottom:42px;left:50%;transform:translate(-50%,4px);padding:4px 10px;border-radius:10px;background:#E9ECF2;color:#0A0C10;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.bot:hover .bot-hi{opacity:1;transform:translate(-50%,0)}
+.bot.is-walking .bot-leg-a{animation:bot-leg .26s ease-in-out infinite alternate}
+.bot.is-walking .bot-leg-b{animation:bot-leg .26s ease-in-out infinite alternate-reverse}
+.bot.is-walking .bot-body{animation:bot-bob .26s ease-in-out infinite alternate}
+.bot.is-waving .bot-arm-r{animation:bot-wave .32s ease-in-out infinite alternate}
+@keyframes bot-leg{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+@keyframes bot-bob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes bot-wave{from{transform:rotate(-172deg)}to{transform:rotate(-128deg)}}
+@keyframes bot-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes bot-glow{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:720px){.bot-act{transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.bot,.bot *{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#8AA4FF;transform-origin:0 50%;transform:scaleX(var(--progress,0));pointer-events:none}
+[dir="rtl"] .scroll-progress{transform-origin:100% 50%}
+.hero .hero-copy{translate:0 calc(var(--p,0) * -70px);opacity:calc(1 - var(--p,0) * 1.15)}
+.hero .hero-photo{translate:0 calc(var(--p,0) * 90px);opacity:calc(1 - var(--p,0) * 0.7)}
+.hero .hero-side{opacity:calc(1 - var(--p,0) * 2.2)}
+.fx [data-reveal]{opacity:0;translate:0 28px;filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),translate .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),filter .9s ease var(--d,0ms)}
+.fx [data-reveal].in{opacity:1;translate:0 0;filter:none}
+.fx [data-reveal][data-from="top"]:not(.in){translate:0 -28px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .hero-copy,.hero .hero-photo,.hero .hero-side{translate:none;opacity:1}}
+.page{min-height:calc(100vh - 77px);box-sizing:border-box;scroll-margin-top:77px;justify-content:center;align-content:center}
+footer.page{display:flex;flex-direction:column;justify-content:center}
+.page-count{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#A3ABBA;white-space:pre}
+@media (max-width:720px){.page-count{display:none}}
+.hobby-icon{transition:border-color .25s ease,translate .25s ease}
+.hobby:hover .hobby-icon{border-color:#8AA4FF;translate:0 -3px}
+a:focus-visible{outline:2px solid #8AA4FF;outline-offset:3px;border-radius:8px}
+.hero{height:calc(100vh - 77px);min-height:640px;max-height:920px}
+@media (max-width:720px){
+.nav-links{display:none!important}
+.hero{display:flex;flex-direction:column;height:auto!important;min-height:0!important;max-height:none!important;padding:28px 20px 0;gap:28px}
+.hero>*{position:static!important;transform:none!important}
+.hero .hero-copy{order:1;max-width:none!important}
+.hero h1{font-size:10.4vw!important}
+.hero .hero-side{display:none!important}
+.hero .hero-photo{order:2;position:relative!important;left:auto!important;width:82%!important;max-width:340px;height:auto!important;max-height:none!important;align-self:center}
+#about p{font-size:20px!important}
+#about .hobbies{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* ==== accent colour, smooth scroll ==== */
+:root{--accent:#8AA4FF} html{scroll-behavior:smooth} *{box-sizing:border-box}
+
+/* ==== scroll-in and meteor-border effects ==== */
+@property --ma{syntax:'<angle>';inherits:false;initial-value:0deg}
+.meteor{position:relative}
+.meteor::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;
+background:conic-gradient(from var(--ma),transparent 0 62%,rgba(138,164,255,.15) 74%,#8AA4FF 94%,#EAF0FF 99.5%,transparent 100%);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+filter:drop-shadow(0 0 5px #8AA4FF) drop-shadow(0 0 14px rgba(138,164,255,.75))}
+.meteor.meteor-go::after{animation:meteor-run 1.9s cubic-bezier(.45,.05,.3,1) var(--md,0ms) 1 both}
+@keyframes meteor-run{0%{--ma:-40deg;opacity:0}12%{opacity:1}80%{opacity:1}100%{--ma:330deg;opacity:0}}
+@media (prefers-reduced-motion:reduce){.meteor::after{display:none}}
+
+/* ==== the header robot ==== */
+/* ---- the robot's world: whole header strip, on top of everything in it ---- */
+header{overflow-x:clip}
+.bot{z-index:20!important;cursor:pointer;pointer-events:none}
+/* smaller robot so it walks under the nav text without changing the header */
+.bot-dir{scale:.55;transform-origin:50% 100%}
+.bot-act{pointer-events:auto}
+.bot.is-ghost .bot-act{pointer-events:none}
+.bot .bot-hi{bottom:26px}
+.bot-ff svg{width:11px;height:11px}
+.bot-eyes{transition:transform .25s ease}
+.bot-act{transition:transform .4s ease}
+.bot-body{transform-box:fill-box;transform-origin:50% 100%}
+.bot svg{transform-origin:50% 100%}
+.bot-prop{opacity:0;transition:opacity .3s ease}
+.bot-prop,.bot-prop *{transform-box:view-box}
+.bot-txt{transform-box:fill-box!important;transform-origin:50% 50%}
+.bot.is-left .bot-txt{transform:scaleX(-1)}
+.bot-puffset circle{transform-box:fill-box!important;transform-origin:50% 50%;fill:#C9CFDB}
+.bot-floorpuffs circle,.bot-runpuffs circle{fill:#8F98AA}
+@keyframes bot-puff{0%{opacity:0;transform:scale(.4)}25%{opacity:.9}100%{opacity:0;transform:translate(1px,-3px) scale(1.5)}}
+.bot-puffset .p2{animation-delay:.4s!important}.bot-puffset .p3{animation-delay:.8s!important}
+
+/* ---- sitting: body lowered onto the header line, legs dangle below it ---- */
+.bot.is-sitting .bot-act{transform:translateY(5px)}
+.bot.is-sitting .bot-leg-a{animation:bot-dangle 1.2s ease-in-out infinite alternate}
+.bot.is-sitting .bot-leg-b{animation:bot-dangle 1.2s ease-in-out infinite alternate-reverse}
+@keyframes bot-dangle{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+
+/* ---- sleeping / waking ---- */
+.bot.is-sleeping .bot-leg-a,.bot.is-sleeping .bot-leg-b{animation:none}
+.bot.is-sleeping .bot-eye{animation:none;transform:scaleY(.12)}
+.bot.is-sleeping .bot-ant{animation:none;opacity:.3}
+.bot.is-sleeping .bot-body{animation:bot-breathe 3.2s ease-in-out infinite}
+@keyframes bot-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(.8px)}}
+.bot.is-sleeping .bot-zzz{opacity:1}
+.bot-zzz text{fill:#A3ABBA;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:5px}
+.bot-zzz .zz{opacity:0}
+.bot.is-sleeping .bot-zzz .zz{animation:bot-z 3.6s ease-out infinite}
+.bot-zzz .z2 text{font-size:6px}.bot-zzz .z3 text{font-size:7px}
+.bot.is-sleeping .bot-zzz .z2{animation-delay:1.2s}.bot.is-sleeping .bot-zzz .z3{animation-delay:2.4s}
+@keyframes bot-z{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(6px,-11px)}}
+.bot.is-stretching .bot-arm-r{transform:rotate(-140deg)}
+.bot.is-stretching .bot-arm-l{transform:rotate(140deg)}
+.bot.is-stretching .bot-body{animation:bot-stretch 2.2s ease-in-out}
+.bot.is-stretching .bot-eye{animation:none;transform:scaleY(.35)}
+@keyframes bot-stretch{0%,100%{transform:scaleY(1)}35%,70%{transform:scaleY(1.09)}}
+
+/* ---- walking variants ---- */
+.bot.is-running .bot-leg-a,.bot.is-chasing .bot-leg-a{animation:bot-leg .16s ease-in-out infinite alternate}
+.bot.is-running .bot-leg-b,.bot.is-chasing .bot-leg-b{animation:bot-leg .16s ease-in-out infinite alternate-reverse}
+.bot.is-running .bot-arm-r{animation:bot-pump .16s ease-in-out infinite alternate}
+.bot.is-running .bot-arm-l{animation:bot-pump .16s ease-in-out infinite alternate-reverse}
+.bot.is-running .bot-body,.bot.is-chasing .bot-body{animation:bot-bob .16s ease-in-out infinite alternate}
+.bot.is-running svg{transform:rotate(7deg)}
+.bot.is-running .bot-runpuffs,.bot.is-chasing .bot-runpuffs{opacity:1}
+.bot.is-running .bot-runpuffs circle,.bot.is-chasing .bot-runpuffs circle{animation:bot-puff .7s ease-out infinite}
+@keyframes bot-pump{from{transform:rotate(38deg)}to{transform:rotate(-38deg)}}
+.bot.is-sweeping .bot-arm-r{transform:rotate(-28deg)}
+.bot.is-sweeping .bot-broom,.bot.is-sweeping .bot-floorpuffs{opacity:1}
+.bot-broom{transform-origin:27.3px 28px}
+.bot.is-sweeping .bot-broom{animation:bot-sweep .55s ease-in-out infinite alternate}
+.bot.is-sweeping .bot-leg-a{animation:bot-leg .55s ease-in-out infinite alternate}
+.bot.is-sweeping .bot-leg-b{animation:bot-leg .55s ease-in-out infinite alternate-reverse}
+.bot.is-sweeping .bot-floorpuffs circle{animation:bot-puff 1.1s ease-out infinite}
+.bot.is-sweeping .bot-eyes{transform:translate(.8px,1px)!important}
+@keyframes bot-sweep{from{transform:rotate(-12deg)}to{transform:rotate(10deg)}}
+/* chasing a firefly */
+.bot.is-chasing .bot-arm-r{animation:bot-reach .3s ease-in-out infinite alternate}
+.bot.is-chasing .bot-eyes,.bot.is-escaped .bot-eyes{transform:translate(1px,-1px)!important}
+.bot.is-escaped .bot-arm-r{transform:rotate(-150deg)}
+@keyframes bot-reach{from{transform:rotate(-150deg)}to{transform:rotate(-120deg)}}
+
+/* ---- dusting ---- */
+.bot.is-dusting .bot-arm-r{animation:bot-dust .3s ease-in-out infinite alternate}
+.bot.is-dusting .bot-bed .stool{opacity:1}
+.bot.is-dusting .bot-act{animation:bot-ladder .8s ease-out .25s both}
+@keyframes bot-ladder{0%{transform:translateY(0)}35%{transform:translateY(-12px)}70%{transform:translateY(-22px)}100%{transform:translateY(-28px)}}
+.bot.is-dusting .bot-cloth,.bot.is-dusting .bot-puffs{opacity:1}
+.bot.is-dusting .bot-cloth{animation:bot-cloth .3s ease-in-out infinite alternate}
+.bot.is-dusting .bot-puffs circle{animation:bot-puff 1.3s ease-out infinite}
+.bot.is-dusting .bot-eyes{transform:translate(.6px,-1px)!important}
+@keyframes bot-dust{from{transform:rotate(-132deg)}to{transform:rotate(-156deg)}}
+@keyframes bot-cloth{from{transform:translate(1.1px,.7px)}to{transform:translate(-1.1px,-.5px)}}
+
+/* ---- tea ---- */
+.bot.is-tea .bot-cup{opacity:1;animation:bot-sip-cup 4.6s ease-in-out infinite}
+.bot.is-tea .bot-arm-r{animation:bot-sip-arm 4.6s ease-in-out infinite}
+.bot-steam{fill:none;stroke:#A3ABBA;stroke-width:.6;stroke-linecap:round;opacity:0}
+.bot.is-tea .bot-steam{animation:bot-steam 2.4s ease-out infinite}
+.bot.is-tea .bot-steam.s2{animation-delay:1.2s}
+@keyframes bot-sip-arm{0%,50%,100%{transform:rotate(-60deg)}65%,82%{transform:rotate(-125deg)}}
+@keyframes bot-sip-cup{0%,50%,100%{transform:translate(0,0)}65%,82%{transform:translate(-1px,-7.5px)}}
+@keyframes bot-steam{0%{opacity:0;transform:translateY(1px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-3px)}}
+
+/* ---- laptop ---- */
+.bot.is-laptop .bot-laptop{opacity:1}
+.bot.is-laptop .bot-arm-r{animation:bot-type .17s ease-in-out infinite alternate}
+.bot.is-laptop .bot-eyes{transform:translate(1.1px,.7px)!important}
+.bot-laptop .glow{opacity:.2}
+.bot.is-laptop .bot-laptop .glow{animation:bot-glowflick 2.2s ease-in-out infinite}
+.bot-laptop text{fill:#8AA4FF;font-family:'JetBrains Mono',monospace;font-size:3.6px;font-weight:600}
+.bot-laptop .code{opacity:0}
+.bot.is-laptop .bot-laptop .code{animation:bot-code 2.8s ease-out infinite}
+@keyframes bot-type{from{transform:rotate(-30deg)}to{transform:rotate(-42deg)}}
+@keyframes bot-glowflick{0%,100%{opacity:.16}50%{opacity:.3}}
+@keyframes bot-code{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(-2px,-9px)}}
+
+/* ---- reading ---- */
+.bot.is-reading .bot-book{opacity:1}
+.bot.is-reading .bot-arm-r{transform:rotate(-75deg)}
+.bot.is-reading .bot-eyes{transform:translate(1.2px,.6px)!important}
+.bot-book .flip{transform-origin:32px 21px}
+.bot.is-reading .bot-book .flip{animation:bot-flip 3.4s ease-in-out infinite}
+@keyframes bot-flip{0%,72%{transform:scaleX(1);opacity:1}88%{transform:scaleX(-1);opacity:1}100%{transform:scaleX(-1);opacity:0}}
+
+/* ---- fishing (line hangs below the header into the page) ---- */
+.bot.is-fishing .bot-fish{opacity:1}
+.bot.is-fishing .bot-arm-r{transform:rotate(-45deg)}
+.bot.is-fishing .bot-leg-a,.bot.is-fishing .bot-leg-b{animation-duration:2s}
+.bot.is-fishing .bobber{animation:bot-bobber 1.5s ease-in-out infinite alternate}
+.bot-fish .fline{transform-origin:42px 9px;transition:transform .5s ease}
+.bot.is-caught .bot-fish .fline{transform:scaleY(.18)}
+.bot-fish .catch{opacity:0;transform-origin:42px 14px}
+.bot.is-caught .bot-fish .catch{animation:bot-catch 2.4s ease-out forwards}
+.bot.is-caught .bot-eyes{transform:translate(1.2px,-1.2px)!important}
+@keyframes bot-bobber{from{transform:translateY(0)}to{transform:translateY(1.6px)}}
+@keyframes bot-catch{0%{opacity:0;transform:translate(0,6px) scale(.5)}25%{opacity:1;transform:translate(0,-2px) scale(1.1) rotate(90deg)}70%{opacity:1;transform:translate(1px,-6px) scale(1) rotate(220deg)}100%{opacity:0;transform:translate(6px,-16px) scale(.6) rotate(360deg)}}
+
+/* ---- campfire ---- */
+.bot.is-campfire .bot-fire{opacity:1}
+.bot.is-campfire .bot-arm-r{transform:rotate(-80deg)}
+.bot-fire .fl{transform-origin:41px 30px}
+.bot.is-campfire .bot-fire .f1{animation:bot-flame .22s ease-in-out infinite alternate}
+.bot.is-campfire .bot-fire .f2{animation:bot-flame .17s ease-in-out infinite alternate-reverse}
+.bot-fire .spark{opacity:0}
+.bot.is-campfire .bot-fire .spark{animation:bot-spark 1.6s ease-out infinite}
+.bot.is-campfire .bot-fire .k2{animation-delay:.8s}
+@keyframes bot-flame{from{transform:scale(.9,.82) skewX(-4deg)}to{transform:scale(1.05,1.12) skewX(4deg)}}
+@keyframes bot-spark{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(2px,-12px)}}
+
+/* ---- juggling ---- */
+.bot.is-juggling .bot-juggle{opacity:1}
+.bot.is-juggling .bot-arm-r{animation:bot-jug-r .3s ease-in-out infinite alternate}
+.bot.is-juggling .bot-arm-l{animation:bot-jug-l .3s ease-in-out infinite alternate-reverse}
+.bot.is-juggling .bot-eyes{transform:translate(0,-1.1px)!important}
+.bot.is-juggling .jb{animation:bot-juggle 1.2s linear infinite}
+.bot.is-juggling .b2{animation-delay:-.4s}.bot.is-juggling .b3{animation-delay:-.8s}
+@keyframes bot-jug-r{from{transform:rotate(-22deg)}to{transform:rotate(-34deg)}}
+@keyframes bot-jug-l{from{transform:rotate(22deg)}to{transform:rotate(34deg)}}
+@keyframes bot-juggle{0%{transform:translate(-12px,10px)}12.5%{transform:translate(-9px,-4px)}25%{transform:translate(0,-12px)}37.5%{transform:translate(9px,-4px)}50%{transform:translate(12px,10px)}62.5%{transform:translate(6px,13px)}75%{transform:translate(0,14px)}87.5%{transform:translate(-6px,13px)}100%{transform:translate(-12px,10px)}}
+
+/* ---- music ---- */
+.bot.is-music .bot-music{opacity:1}
+.bot.is-music svg{animation:bot-sway .45s ease-in-out infinite alternate}
+.bot.is-music .bot-leg-a{animation:bot-tap .45s ease-in-out infinite alternate}
+.bot.is-music .bot-eye{animation:none;transform:scaleY(.3)}
+.bot-music text{fill:#8AA4FF;font-size:6px}
+.bot-music .note{opacity:0}
+.bot.is-music .bot-music .note{animation:bot-note 2s ease-out infinite}
+.bot.is-music .bot-music .n2{animation-delay:1s}
+@keyframes bot-sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes bot-tap{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
+@keyframes bot-note{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}60%{transform:translate(3px,-6px)}100%{opacity:0;transform:translate(1px,-12px)}}
+
+/* ---- bubbles ---- */
+.bot.is-bubbles .bot-bubbles{opacity:1}
+.bot.is-bubbles .bot-arm-r{transform:rotate(-110deg)}
+.bot-bubbles .bub{fill:rgba(138,164,255,.14);stroke:#C9D5FF;stroke-width:.4;opacity:0}
+.bot.is-bubbles .bub{animation:bot-bubble 2.6s ease-out infinite}
+.bot.is-bubbles .u2{animation-delay:.65s}.bot.is-bubbles .u3{animation-delay:1.3s}.bot.is-bubbles .u4{animation-delay:1.95s}
+@keyframes bot-bubble{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1;transform:translate(2px,-2px) scale(1)}50%{transform:translate(9px,-12px)}75%{transform:translate(13px,-18px)}100%{opacity:0;transform:translate(19px,-26px)}}
+
+/* ---- photo ---- */
+.bot.is-photo .bot-cam{opacity:1}
+.bot.is-photo .bot-arm-r{transform:rotate(-115deg)}
+.bot.is-photo .bot-eye:first-of-type{animation:none;transform:scaleY(.15)}
+.bot-cam .flash{transform-box:fill-box!important;transform-origin:50% 50%;opacity:0}
+.bot.is-photo .bot-cam .flash{animation:bot-flash 1.8s ease-out infinite}
+@keyframes bot-flash{0%,40%{opacity:0;transform:scale(.3)}46%{opacity:.95;transform:scale(2.4)}62%,100%{opacity:0;transform:scale(3.4)}}
+
+/* ---- jumping jacks ---- */
+.bot.is-jacks .bot-arm-r{animation:bot-jack-r .5s ease-in-out infinite alternate}
+.bot.is-jacks .bot-arm-l{animation:bot-jack-l .5s ease-in-out infinite alternate}
+.bot.is-jacks .bot-leg-a{animation:bot-jack-la .5s ease-in-out infinite alternate}
+.bot.is-jacks .bot-leg-b{animation:bot-jack-lb .5s ease-in-out infinite alternate}
+.bot.is-jacks svg{animation:bot-jack-hop .5s ease-in-out infinite alternate}
+.bot.is-jacks .bot-sweat{opacity:1;animation:bot-drip 1.5s ease-in infinite}
+@keyframes bot-jack-r{from{transform:rotate(14deg)}to{transform:rotate(-150deg)}}
+@keyframes bot-jack-l{from{transform:rotate(-14deg)}to{transform:rotate(150deg)}}
+@keyframes bot-jack-la{from{transform:rotate(0)}to{transform:rotate(18deg)}}
+@keyframes bot-jack-lb{from{transform:rotate(0)}to{transform:rotate(-18deg)}}
+@keyframes bot-jack-hop{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes bot-drip{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(1px,5px)}}
+
+/* ---- balloon ride ---- */
+.bot.is-balloon .bot-balloon,.bot.is-popped .bot-balloon{opacity:1;transition:none}
+.bot.is-balloon .bot-arm-r,.bot.is-popped .bot-arm-r{transform:rotate(-140deg)}
+.bot.is-balloon svg{animation:bot-float 6s ease-in-out forwards}
+.bot.is-balloon .bot-leg-a{animation:bot-dangle .9s ease-in-out infinite alternate}
+.bot.is-balloon .bot-leg-b{animation:bot-dangle .9s ease-in-out infinite alternate-reverse}
+.bot-balloon .burst{opacity:0}
+.bot-balloon .bal{transform-origin:33px -11px}
+.bot.is-popped .bot-balloon .bal{animation:bot-pop .22s ease-out forwards}
+.bot.is-popped .bot-balloon .str{opacity:0}
+.bot.is-popped .bot-balloon .burst{animation:bot-burst .4s ease-out forwards}
+.bot.is-popped svg{animation:bot-drop .7s cubic-bezier(.55,0,.7,1.5) forwards}
+.bot.is-popped .bot-eye{animation:none;transform:scaleY(1.25)}
+@keyframes bot-float{0%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-3deg)}55%{transform:translateY(-13px) rotate(3deg)}78%{transform:translateY(-14.5px) rotate(-2deg)}100%{transform:translateY(-14px) rotate(0)}}
+@keyframes bot-pop{to{transform:scale(1.6);opacity:0}}
+@keyframes bot-burst{0%{opacity:1}100%{opacity:0}}
+@keyframes bot-drop{from{transform:translateY(-14px)}to{transform:translateY(0)}}
+
+/* ---- paper plane ---- */
+.bot.is-plane .bot-arm-r{animation:bot-throw .5s ease-out forwards}
+.bot.is-plane .bot-plane{opacity:1;transition:none}
+.bot-plane{transform-origin:4px 2.4px}
+.bot.is-plane .bot-plane{animation:bot-plane 3s ease-out forwards}
+.bot.is-plane .bot-eyes{transform:translate(1.3px,-.6px)!important}
+@keyframes bot-throw{0%{transform:rotate(40deg)}60%{transform:rotate(-150deg)}100%{transform:rotate(-120deg)}}
+@keyframes bot-plane{0%{transform:translate(18px,22px);opacity:0}12%{transform:translate(28px,13px) rotate(-10deg);opacity:1}40%{transform:translate(90px,3px) rotate(-6deg)}70%{transform:translate(160px,10px) rotate(6deg)}88%{opacity:1}100%{transform:translate(240px,0) rotate(-8deg);opacity:0}}
+
+/* ---- stumble ---- */
+.bot.is-stumble svg{transform-origin:22px 36px;animation:bot-fall 2.6s ease-in-out forwards}
+.bot.is-stumble .bot-bang{opacity:1;animation:bot-bang 2.6s ease-out forwards}
+.bot-bang text{fill:#F0A6CA;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:8px}
+.bot.is-stumble .bot-eye{animation:none;transform:scaleY(.2)}
+.bot.is-dustoff .bot-arm-r{animation:bot-brush-r .2s ease-in-out infinite alternate}
+.bot.is-dustoff .bot-arm-l{animation:bot-brush-l .2s ease-in-out infinite alternate}
+.bot.is-dustoff .bot-puffs{opacity:1}
+.bot.is-dustoff .bot-puffs circle{animation:bot-puff 1s ease-out infinite}
+@keyframes bot-fall{0%{transform:rotate(0)}14%{transform:rotate(16deg)}34%,72%{transform:rotate(84deg)}90%,100%{transform:rotate(0)}}
+@keyframes bot-bang{0%{opacity:0}8%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes bot-brush-r{from{transform:rotate(-10deg)}to{transform:rotate(26deg)}}
+@keyframes bot-brush-l{from{transform:rotate(10deg)}to{transform:rotate(-26deg)}}
+
+/* ---- idea ---- */
+.bot.is-idea .bot-bulb{opacity:1;transition:none;transform-origin:15px -7px;animation:bot-bulb .5s cubic-bezier(.3,1.7,.5,1) both}
+.bot.is-idea .bot-bulb .rays{animation:bot-rays .6s ease-in-out .4s infinite alternate}
+.bot.is-idea svg{animation:bot-hop .45s cubic-bezier(.3,.7,.4,1) .55s 2}
+.bot.is-idea .bot-eyes{transform:translate(0,-1.2px)!important}
+.bot.is-idea .bot-arm-r{transform:rotate(-140deg)}
+@keyframes bot-bulb{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes bot-rays{from{opacity:.3}to{opacity:1}}
+
+/* ---- peeking in from the edge ---- */
+.bot.is-peeking .bot-eyes{animation:bot-look 1.1s ease-in-out infinite alternate}
+@keyframes bot-look{from{transform:translate(-1.3px,0)}to{transform:translate(1.4px,-.4px)}}
+
+/* ---- click: hop with a heart; hover pause ---- */
+.bot.is-hop svg{animation:bot-hop .45s cubic-bezier(.3,.7,.4,1)}
+.bot.is-hop .bot-heart{animation:bot-heart .9s ease-out}
+.bot-heart{transform-origin:15px 1px}
+@keyframes bot-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+@keyframes bot-heart{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-10px)}}
+.bot.is-paused,.bot.is-paused *{animation-play-state:paused!important}
+
+
+/* ---- bed: pulled out for sleeping ---- */
+.bot-dir{position:relative}
+.bot-act{position:relative;z-index:1}
+.bot-bed{position:absolute;left:-4px;bottom:0;overflow:visible;pointer-events:none}
+.bot-bed .bedparts,.bot-bed .stool{opacity:0;transition:opacity .45s ease;transform-box:view-box;transform-origin:28px 30px}
+.bot-bed-back{z-index:0}.bot-bed-front{z-index:2}
+.bot.is-bed .bot-bed .bedparts{opacity:1}
+.bot.is-bedin .bot-bed .bedparts{animation:bot-bedin .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes bot-bedin{from{transform:scale(.4,.2);opacity:0}to{transform:scale(1);opacity:1}}
+.bot-bed .blanket{transform-box:view-box;transform-origin:51.6px 20.8px;transform:scaleX(0);transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.bot.is-tucked .bot-bed .blanket{transform:scaleX(1)}
+.bot.is-asleep .bot-bed .blanket{animation:bot-blanket 3.2s ease-in-out infinite}
+@keyframes bot-blanket{0%,100%{transform:scale(1,1)}50%{transform:scale(1,1.05)}}
+.bot.is-bed .bot-act{transform-origin:15px 18px}
+.bot.is-bedclimb .bot-act{animation:bot-climb .9s ease-in-out forwards}
+.bot.is-liedown .bot-act{animation:bot-liedown .7s ease-in-out forwards}
+.bot.is-lying .bot-act{transform:translate(0,-6px) rotate(-90deg)}
+.bot.is-lying .bot-leg-a,.bot.is-lying .bot-leg-b{animation:none}
+.bot.is-situp .bot-act{animation:bot-situp .7s ease-in-out forwards}
+.bot.is-onbed .bot-act{transform:translate(4px,-14px)}
+.bot.is-hopdown .bot-act{animation:bot-hopdown .6s ease-in forwards}
+@keyframes bot-climb{0%{transform:translate(0,0)}45%{transform:translate(3px,-21px)}100%{transform:translate(4px,-14px)}}
+@keyframes bot-liedown{from{transform:translate(4px,-14px) rotate(0)}to{transform:translate(0,-6px) rotate(-90deg)}}
+@keyframes bot-situp{from{transform:translate(0,-6px) rotate(-90deg)}to{transform:translate(4px,-14px) rotate(0)}}
+@keyframes bot-hopdown{0%{transform:translate(4px,-14px)}45%{transform:translate(1px,-22px)}100%{transform:translate(0,0)}}
+.bot.is-asleep .bot-eye{animation:none;transform:scaleY(.12)}
+.bot.is-asleep .bot-ant{animation:none;opacity:.3}
+.bed-zzz text{fill:#A3ABBA;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:5px}
+.bed-zzz .zz{opacity:0;transform-box:view-box}
+.bed-zzz .z2 text{font-size:6px}.bed-zzz .z3 text{font-size:7px}
+.bot.is-asleep .bed-zzz .zz{animation:bot-z 3.6s ease-out infinite}
+.bot.is-asleep .bed-zzz .z2{animation-delay:1.2s}.bot.is-asleep .bed-zzz .z3{animation-delay:2.4s}
+
+/* ---- the firefly that lives in the header ---- */
+.bot-ff{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;pointer-events:none;z-index:19}
+.bot-ff svg{display:block;overflow:visible}
+.ff-glow{opacity:.22;transform-box:fill-box;transform-origin:50% 50%;animation:ff-pulse 1.8s ease-in-out infinite}
+.bot-ff.is-rest .ff-glow{animation-duration:3.4s}
+.ff-wing{opacity:.55;transform-box:fill-box;transform-origin:50% 100%;animation:ff-flap .12s linear infinite alternate}
+.bot-ff.is-rest .ff-wing{animation:none;opacity:.35}
+@keyframes ff-pulse{0%,100%{opacity:.14;transform:scale(.8)}50%{opacity:.34;transform:scale(1.12)}}
+@keyframes ff-flap{from{transform:scaleY(1)}to{transform:scaleY(.2)}}
+.bot.is-ffhead .bot-eyes{transform:translate(0,-1.4px)!important}
+.bot.is-chasing .bot-eyes,.bot.is-escaped .bot-eyes{transform:translate(1.2px,-1.2px)!important}
+@media (prefers-reduced-motion:reduce){.bot-ff{display:none}}
+
+@media (max-width:720px){.bot-act{transform:none}.bot.is-sitting .bot-act{transform:translateY(5px)}.bot .bot-act{pointer-events:none}}
+@media (prefers-reduced-motion:reduce){.bot,.bot *{animation:none!important;transition:none!important}}
+
+/* ==== experience cards and contact form ==== */
+#experience .bg-grid>div:first-child{border-bottom:0!important;display:flex;flex-direction:column;gap:14px}
+#experience .xp{border-top:0!important;background:linear-gradient(180deg,#1A202C 0%,#131824 100%);border:1px solid #2C3345;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 28px 60px -28px rgba(0,0,0,.9);padding:24px 28px!important;transition:transform .25s ease,border-color .25s ease}
+#experience .xp:hover{border-color:#3A4458;transform:translateY(-3px)}
+#experience .xp p,#experience .xp li{color:#B6BDCB!important}
+#experience .xp a{background:#0F131B}
+#experience .bg-grid>div:last-child>div{background:linear-gradient(180deg,#1A202C 0%,#131824 100%);border:1px solid #2C3345;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 28px 60px -28px rgba(0,0,0,.9);padding:24px}
+@media (max-width:720px){#experience .xp{padding:20px!important}#experience .bg-grid>div:last-child>div{padding:20px}}
+@media (prefers-reduced-motion:reduce){#experience .xp:hover{transform:none}}
+/* contact form */
+.cf-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.cf-card{background:linear-gradient(180deg,#1A202C 0%,#131824 100%);border:1px solid #2C3345;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 28px 60px -28px rgba(0,0,0,.9);padding:28px;display:flex;flex-direction:column;gap:16px}
+.cf-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cf-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A3ABBA}
+.cf-field input,.cf-field textarea{font:inherit;font-size:15px;color:#E9ECF2;background:#0D1016;border:1px solid #2A3040;border-radius:10px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.cf-field textarea{resize:vertical;min-height:130px;line-height:1.6}
+.cf-field input:focus,.cf-field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(138,164,255,.18)}
+.cf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.cf-send{font:inherit;font-size:15px;font-weight:600;padding:13px 22px;border:0;border-radius:12px;background:var(--accent);color:#0A0C10;cursor:pointer;transition:opacity .2s}
+.cf-send[disabled]{opacity:.55;cursor:default}
+.cf-status{font-size:14px;color:#A3ABBA;min-height:1.4em}
+.cf-status.ok{color:#9BE3B5}.cf-status.err{color:#F0A6CA}
+.cf-note{font-size:12.5px;color:#7C8597;margin:0}
+.cf-side{background:linear-gradient(180deg,#1A202C 0%,#131824 100%);border:1px solid #2C3345;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 28px 60px -28px rgba(0,0,0,.9);padding:24px;display:flex;flex-direction:column;gap:12px}
+.cf-side a{padding:13px 18px;border-radius:12px;border:1px solid #2A3040;font-size:15px;display:flex;justify-content:space-between}
+.cf-side a:hover{border-color:#3A4458}
+.cf-hp{display:none!important}
+@media (max-width:720px){.cf-grid,.cf-row{grid-template-columns:minmax(0,1fr)}.cf-card{padding:20px}}
+
+/* ==== hero layout on phones ==== */
+@media (max-width:720px){
+ .hero{gap:0!important;padding-top:20px!important}
+ .hero .hero-copy{display:contents!important}
+ .hero h1{order:1}
+ .hero .hero-photo{order:2;align-self:stretch!important;width:100%!important;max-width:none!important;
+   height:calc(100vh - var(--hp-used))!important;height:calc(100svh - var(--hp-used))!important;min-height:340px;
+   object-fit:contain;object-position:50% 100%;margin-top:14px;translate:none!important;opacity:1!important}
+ .hero .hero-copy>div:nth-of-type(1){order:3;margin:30px 0 24px!important}
+ .hero .hero-copy>div:nth-of-type(2){order:4;padding-bottom:12px}
+ /* header + hero top padding + the two-line name + gap above the photo */
+ html{--hp-used:calc(79px + 20px + 20.4vw + 14px)}
+ html[lang="fa"]{--hp-used:calc(80px + 20px + 27vw + 14px)}
+}
+
+/* ==== selected-work cards ==== */
+#work .wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
+#work .wc{position:relative;display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:20px;
+ background:linear-gradient(180deg,#1A202C 0%,#131824 100%);border:1px solid #2C3345;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 28px 60px -28px rgba(0,0,0,.9);
+ transition:transform .25s ease,border-color .25s ease}
+#work .wc:hover{transform:translateY(-3px);border-color:#3A4458}
+#work .wc h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;line-height:1.25;color:#E9ECF2}
+#work .wc p{margin:0;color:#B6BDCB;font-size:15px;line-height:1.65}
+#work .wc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#work .wc-tech{font-family:'JetBrains Mono',monospace;font-size:12px;color:#7C8597;white-space:nowrap}
+#work .wc-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;
+ font-family:'JetBrains Mono',monospace;font-size:12px;white-space:nowrap}
+#work .wc-badge.live{color:var(--accent);background:rgba(138,164,255,.08);border:1px solid rgba(138,164,255,.32)}
+#work .wc-badge.done{color:#C9CFDB;background:rgba(255,255,255,.035);border:1px solid #2C3345}
+#work .wc-badge.done svg{width:12px;height:12px;color:#C9CFDB}
+#work .wc-dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+#work .wc-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:wc-ping 1.8s ease-out infinite}
+@keyframes wc-ping{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.2);opacity:0}}
+#work .wc-vis{height:196px;background:#0D1016;border:1px solid #1C212B;border-radius:14px;padding:16px 18px;overflow:hidden;display:flex;flex-direction:column}
+#work .wc-foot{margin-top:auto;font-size:14px;color:#7C8597}
+/* operator: progress list */
+#work .wc-steps{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;height:100%}
+#work .wc-steps h4{margin:0 0 4px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;font-weight:400;color:#7C8597}
+#work .wc-steps .col{display:flex;flex-direction:column;gap:9px}
+#work .wc-step{display:flex;align-items:center;gap:9px;font-size:14px;color:#A3ABBA;line-height:1.3}
+#work .wc-step i{flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px}
+#work .wc-step.ok i{background:rgba(138,164,255,.14);color:var(--accent);border:1px solid rgba(138,164,255,.4)}
+#work .wc-step.ok{color:#D5DAE4}
+#work .wc-step.nx i{border:1px dashed #3A4252}
+#work .wc-step.now i{border:1px solid var(--accent)}
+#work .wc-step.now i::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);animation:wc-blink 1.6s ease-in-out infinite}
+@keyframes wc-blink{50%{opacity:.25}}
+/* process mining: stat + abstract variants */
+#work .wc-stat{display:flex;align-items:baseline;gap:10px}
+#work .wc-stat b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:30px;color:var(--accent)}
+#work .wc-stat span{font-size:13px;color:#7C8597}
+#work .wc-flow{flex:1;width:100%;min-height:0;margin-top:8px}
+/* lottery: draw balls */
+#work .wc-balls{flex:1;display:flex;align-items:center;justify-content:center;gap:12px}
+#work .wc-balls span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;
+ color:#A3ABBA;border:1px solid #2A3040;background:radial-gradient(circle at 35% 30%,#1E2431,#12161F)}
+#work .wc-balls span.win{color:#0A0C10;border-color:var(--accent);background:radial-gradient(circle at 35% 30%,#C9D5FF,#8AA4FF);box-shadow:0 0 22px -2px rgba(138,164,255,.6);transform:scale(1.15)}
+#work .wc-ticket{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#7C8597}
+/* chatbot: existing mini chat sits inside .wc-vis */
+#work .wc-chat{flex-direction:row!important;align-items:flex-start;gap:12px!important}
+#work .wc-chat>div:last-child{align-self:flex-end!important}
+/* language */
+html[lang=fa] #work .wc h3{font-family:inherit;font-weight:700;font-size:23px;line-height:1.4}
+html[lang=fa] #work .wc p{line-height:1.9}
+html[lang=fa] #work .wc-badge,html[lang=fa] #work .wc-steps h4,html[lang=fa] #work .wc-ticket{font-family:inherit;font-size:13px;letter-spacing:0}
+html[lang=fa] #work .wc-flow{transform:scaleX(-1)}
+html[lang=fa] #work .wc-tech:not([dir=ltr]){font-family:inherit;font-size:13px}
+@media (max-width:720px){
+ #work{padding:72px 20px!important}
+ #work .wgrid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+ #work .wc{padding:22px}
+ #work .wc h3{font-size:21px}
+ #work .wc-vis{height:auto;min-height:170px}
+ #work .wc-steps{grid-template-columns:1fr}
+ #work .wc-chat{flex-direction:column!important}
+}
+#work .wc-prog{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#7C8597}
+#work .wc-prog .bar{flex:1;height:4px;border-radius:4px;background:#1C212B;overflow:hidden}
+#work .wc-prog .bar b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#5E78D8,#8AA4FF)}
+#work .wc-vis.has-prog .wc-steps{height:auto}
+html[lang=fa] #work .wc-prog{font-family:inherit;font-size:12px;letter-spacing:0}
+/* in-progress indicator */
+@keyframes wc-loop{from{--ma:-40deg}to{--ma:320deg}}
+#work .wc.live.meteor::after{opacity:1;animation:wc-loop 6s linear infinite!important}
+#work .wc.live~.wc.live.meteor::after{animation-delay:-3s!important}
+@media (prefers-reduced-motion:reduce){#work .wc,#work .wc::after,#work .wc-dot::after,#work .wc-step.now i::before{animation:none!important}#work .wc:hover{transform:none}}
+
+/* ==== background, story, experience grids ==== */
+.bg-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:56px}
+.xp{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid #1C212B}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #1C212B}
+.story>div{padding:22px 24px 0 0}
+@media (max-width:720px){.bg-grid,.story{grid-template-columns:minmax(0,1fr);gap:32px}.story{gap:0}.xp{grid-template-columns:minmax(0,1fr)}
+#about,#background{padding:72px 20px!important}#contact h2{font-size:36px!important}#contact>div{padding:72px 20px 40px!important}}
