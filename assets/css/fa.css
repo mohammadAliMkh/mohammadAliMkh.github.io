@@ -29,3 +29,25 @@
 .story>div{padding:22px 0 0 24px!important}
 .idx-row:hover .idx-arrow{translate:-4px 0!important}
 #work h3,#experience h3,#work h2,#experience h2{line-height:1.6!important}
+
+/* ==== Persian: typography ====
+   Every Persian glyph comes from Vazirmatn. The Latin display and mono fonts
+   have no Persian letters, so text set in them fell back to system fonts, and
+   letter-spacing pulls joined Persian letters apart. */
+html[lang=fa] .page-count{font-family:Vazirmatn,Tahoma,sans-serif;letter-spacing:0;font-size:12.5px}
+html[lang=fa] nav a[lang=en]{font-family:Vazirmatn,Tahoma,sans-serif!important}
+html[lang=fa] #work .wc-stat b{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:700;font-size:28px}
+html[lang=fa] #work .wc-balls span{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:700;font-size:16px}
+html[lang=fa] #work .wc-step{line-height:1.5}
+
+/* Persian reads smaller than Latin at the same size: small text goes up one
+   step. The fixed-height card visuals and the header keep their sizes. */
+html[lang=fa] [style*="font-size: 15px"]:not(.wc-vis *){font-size:16px!important}
+html[lang=fa] [style*="font-size: 14px"]:not(.wc-vis *):not(header *){font-size:15px!important}
+html[lang=fa] [style*="font-size: 13px"]:not(.wc-vis *):not(header *){font-size:14px!important}
+html[lang=fa] [style*="font-size: 12.5px"]:not(.wc-vis *),
+html[lang=fa] [style*="font-size: 12px"]:not(.wc-vis *):not(header *){font-size:13px!important}
+html[lang=fa] #work .wc p{font-size:16px}
+html[lang=fa] #work .wc-foot{font-size:15px}
+html[lang=fa] .cf-field{font-size:14px}
+html[lang=fa] .cf-note{font-size:13px}
